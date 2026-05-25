@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nodebb-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nodebb
+      POSTGRES_PASSWORD: nodebb123
+      POSTGRES_DB: nodebb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nodebb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  nodebb:
+    image: nodebb/docker:latest
+    container_name: nodebb-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "4567:4567"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - nodebb_data:/usr/src/app/public/uploads
+    stdin_open: true
+    tty: true
+
+volumes:
+  pgdata:
+  nodebb_data:

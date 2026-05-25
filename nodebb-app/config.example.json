@@ -1,0 +1,11 @@
+{
+    "url": "http://localhost:4567",
+    "secret": "change-this-to-a-random-secret",
+    "database": "redis",
+    "redis": {
+        "host": "127.0.0.1",
+        "port": "6379",
+        "password": "",
+        "database": "0"
+    }
+}
